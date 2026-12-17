@@ -442,9 +442,9 @@ void main(){
   if (age < 0.0 || e < 0.04) { gl_Position = vec4(3.0,3.0,3.0,1.0); gl_PointSize = 0.0; vC = vec4(0.0); return; }
   float s = aSF.x, tip = aSF.y;
   vec3 p = aPos;
-  p += 0.020 * flow(p, uT);                                   // slow breathing wobble
-  p += 0.006 * flow(p*3.7 + 4.0, uT*1.9);                     // finer ripple
-  p += 0.0018 * vec3(sin(uT*2.3 + s*90.0), cos(uT*2.9 + s*70.0), sin(uT*1.7 + s*50.0));   // grain shimmer
+  p += 0.045 * flow(p, uT);                                   // slow breathing wobble
+  p += 0.012 * flow(p*3.7 + 4.0, uT*1.9);                     // finer ripple
+  p += 0.0035 * vec3(sin(uT*2.3 + s*90.0), cos(uT*2.9 + s*70.0), sin(uT*1.7 + s*50.0));  // grain shimmer
   vec3 hv = aVec * uHair * (0.7 + 0.5*sin(uT*1.4 + s*40.0));
   hv += length(aVec) * 0.4 * vec3(sin(uT*2.1 + s*61.0), cos(uT*1.7 + s*47.0), sin(uT*1.3 + s*29.0));
   p += tip * hv;
@@ -600,7 +600,7 @@ addEventListener('pointermove', e => {
   if (e.pointerType === 'touch') {
     if (activeTouch !== e.pointerId) return;
     if (lastTouch) {
-      mouse.tx += (e.clientX - lastTouch.x) * TOUCH_ROTATION;
+      mouse.tx = Math.max(-1, Math.min(1, mouse.tx + (e.clientX - lastTouch.x) * TOUCH_ROTATION));
       mouse.ty = 0;
     }
     lastTouch = { x: e.clientX, y: e.clientY };
@@ -636,7 +636,7 @@ function frameLoop(now) {
   stepFireworks(dt);
 
   // two-stage exponential smoothing + small amplitude = a slow, soft, floating response
-  const pointerEase = activeTouch ? 0.18 : 0.08;
+  const pointerEase = 1 - Math.exp(-dt * (activeTouch ? 12 : 5));
   mouse.x += (mouse.tx - mouse.x) * pointerEase; mouse.y += (mouse.ty - mouse.y) * pointerEase;
   const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * (touchExploring ? 1 : 0.28);
   const ax = 0;
