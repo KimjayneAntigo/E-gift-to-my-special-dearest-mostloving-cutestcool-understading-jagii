@@ -222,6 +222,8 @@ function addMyosotis(center, axis, R, delay) {
       if (rand() < 0.04) sh *= 1.5;                                                            // sparkle grains
       const W = fr.pt(P);
       put(PTS, W, c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
+      const backP = [P[0], P[1], P[2] - R * 0.018];
+      put(PTS, fr.pt(backP), c.map(x => Math.min(1, x * sh * 0.82)), [0, 0, 0], rand(), 1);
       if (i % 9 === 0) surfSamples.push(W);
     }
     for (let i = 0; i < 120; i++) {                                                            // soft white fuzz
@@ -237,7 +239,9 @@ function addMyosotis(center, axis, R, delay) {
     const rr = 0.16 * R * Math.sqrt(rand()), a = rnd(0, TAU);
     const z = R * (0.035 + 0.05 * (1 - Math.pow(rr / (0.16 * R), 2)));
     const c = mix3([0.98, 0.74, 0.08], [1, 0.88, 0.3], rand() * 0.6), sh = rnd(0.85, 1.15);
-    put(PTS, fr.pt([rr * Math.cos(a), rr * Math.sin(a), z]), c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
+    const centerP = [rr * Math.cos(a), rr * Math.sin(a), z];
+    put(PTS, fr.pt(centerP), c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
+    put(PTS, fr.pt([centerP[0], centerP[1], -R * 0.018]), c.map(x => Math.min(1, x * sh * 0.82)), [0, 0, 0], rand(), 1);
   }
   for (let i = 0; i < 220; i++) {
     const rr = R * rnd(0.16, 0.30), a = rnd(0, TAU), sh = rnd(0.9, 1.1);
@@ -499,7 +503,7 @@ function buildStars() {
 const prnd = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
-const FC = { teal: [110,255,226], pink: [255,183,213], hot: [255,120,200], lime: [214,255,120], gold: [255,217,138], sky: [135,206,250], lav: [201,182,255], white: [255,255,255] };
+const FC = { teal: [110,255,226], pink: [255,183,213], hot: [255,120,200], red: [255,45,75], lime: [214,255,120], gold: [255,217,138], sky: [135,206,250], lav: [201,182,255], white: [255,255,255] };
 const SETS = [[FC.teal, FC.hot, FC.lime], [FC.gold, FC.white, FC.pink], [FC.sky, FC.lav, FC.white], [FC.pink, FC.lav, FC.gold], [FC.teal, FC.sky, FC.white], [FC.gold, FC.sky, FC.pink]];
 const parts = [], rockets = [], MAXP = 3200;
 function addP(x, y, vx, vy, life, c1, c2, w, o) {
@@ -516,11 +520,14 @@ function explode(x, y, kind) {
   fctx.fillStyle = g; fctx.fillRect(x - fr, y - fr, fr * 2, fr * 2);
   const colorsFor = () => { const a = pick(set); let b = pick(set); if (b === a) b = FC.white; return [a, b]; };
   if (kind === 'heart') {
-    const n = Math.round(110 * small), f = 12 * sc, [a, b] = colorsFor();
+    const n = Math.round(170 * small), f = 11 * sc;
     for (let i = 0; i < n; i++) {
-      const t = i / n * Math.PI * 2, hx = 16 * Math.pow(Math.sin(t), 3);
-      const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t), j = prnd(.97, 1.03);
-      addP(x, y, hx * f * j, -hy * f * j, prnd(2, 2.5), a, b, 1.9, { grav: 45, drag: 1.6 });
+      const t = i / n * Math.PI * 2, st = Math.sin(t), ct = Math.cos(t);
+      const hx = 16 * st * st * st, hy = 13 * ct - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      const dx = 48 * st * st * ct, dy = 13 * st - 10 * Math.sin(2 * t) - 6 * Math.sin(3 * t) - 4 * Math.sin(4 * t);
+      const tangent = Math.atan2(dy, dx), speed = prnd(8, 20);
+      const c1 = i % 5 === 0 ? FC.white : FC.red, c2 = i % 5 === 0 ? FC.hot : (rand() < .5 ? FC.hot : FC.red);
+      addP(x + hx * f, y - hy * f, Math.cos(tangent) * speed, Math.sin(tangent) * speed, prnd(1.8, 2.3), c1, c2, 2, { grav: 0, drag: 0.7 });
     }
   } else if (kind === 'ring') {
     const n = Math.round(100 * small), tilt = prnd(.3, 1), v = 300 * sc, [a, b] = colorsFor();
@@ -594,12 +601,12 @@ addEventListener('pointermove', e => {
     if (activeTouch !== e.pointerId) return;
     if (lastTouch) {
       mouse.tx += (e.clientX - lastTouch.x) * TOUCH_ROTATION;
-      mouse.ty = Math.max(-Math.PI, Math.min(Math.PI, mouse.ty + (e.clientY - lastTouch.y) * TOUCH_ROTATION));
+      mouse.ty = 0;
     }
     lastTouch = { x: e.clientX, y: e.clientY };
   } else {
     mouse.tx = e.clientX / W * 2 - 1;
-    mouse.ty = e.clientY / H * 2 - 1;
+    mouse.ty = 0;
   }
 });
 const recentre = () => { mouse.tx = 0; mouse.ty = 0; activeTouch = null; lastTouch = null; touchExploring = false; };
@@ -632,7 +639,7 @@ function frameLoop(now) {
   const pointerEase = activeTouch ? 0.18 : 0.08;
   mouse.x += (mouse.tx - mouse.x) * pointerEase; mouse.y += (mouse.ty - mouse.y) * pointerEase;
   const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * (touchExploring ? 1 : 0.28);
-  const ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * (touchExploring ? 1 : 0.16);
+  const ax = 0;
   const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
   const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
   const asp = cv.width / cv.height, F = Math.min(2.6, 3.7 * asp);
