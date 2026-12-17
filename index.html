@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy 1st Anniversary!!💐💖</title>
+<title>Happy 1st Anniversary!!!💐💖</title>
 <meta name="description" content="An anniversary card: a forget-me-not (Myosotis) bouquet built from glowing points and lines, with interactive fireworks.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%99%3C/text%3E%3C/svg%3E">
@@ -586,16 +586,42 @@ function stepFireworks(dt) {
 /* ============================ timeline ============================ */
 let tl0 = performance.now(), last = performance.now(), t = 0;
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 }, ang = { x: 0, y: 0 };
+let activeTouch = null, lastTouch = null, touchExploring = false;
+const TOUCH_ROTATION = 0.008;
 addEventListener('pointermove', e => {
   if (e.target.closest && e.target.closest('.controls')) return;
-  mouse.tx = e.clientX / W * 2 - 1;
-  mouse.ty = e.clientY / H * 2 - 1;
+  if (e.pointerType === 'touch') {
+    if (activeTouch !== e.pointerId) return;
+    if (lastTouch) {
+      mouse.tx += (e.clientX - lastTouch.x) * TOUCH_ROTATION;
+      mouse.ty = Math.max(-Math.PI, Math.min(Math.PI, mouse.ty + (e.clientY - lastTouch.y) * TOUCH_ROTATION));
+    }
+    lastTouch = { x: e.clientX, y: e.clientY };
+  } else {
+    mouse.tx = e.clientX / W * 2 - 1;
+    mouse.ty = e.clientY / H * 2 - 1;
+  }
 });
-const recentre = () => { mouse.tx = 0; mouse.ty = 0; };
-document.documentElement.addEventListener('pointerleave', recentre);
-addEventListener('blur', recentre);
-addEventListener('pointerup', e => { if (e.pointerType === 'touch') recentre(); });
-addEventListener('pointercancel', e => { if (e.pointerType === 'touch') recentre(); });
+const recentre = () => { mouse.tx = 0; mouse.ty = 0; activeTouch = null; lastTouch = null; touchExploring = false; };
+document.documentElement.addEventListener('pointerleave', e => {
+  if (e.pointerType !== 'touch') recentre();
+});
+addEventListener('blur', e => {
+  activeTouch = null;
+  lastTouch = null;
+});
+addEventListener('pointerup', e => {
+  if (e.pointerType === 'touch' && activeTouch === e.pointerId) {
+    activeTouch = null;
+    lastTouch = null;
+  }
+});
+addEventListener('pointercancel', e => {
+  if (e.pointerType === 'touch' && activeTouch === e.pointerId) {
+    activeTouch = null;
+    lastTouch = null;
+  }
+});
 
 function frameLoop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
@@ -603,8 +629,10 @@ function frameLoop(now) {
   stepFireworks(dt);
 
   // two-stage exponential smoothing + small amplitude = a slow, soft, floating response
-  mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-  const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * 0.28, ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * 0.16;
+  const pointerEase = activeTouch ? 0.18 : 0.08;
+  mouse.x += (mouse.tx - mouse.x) * pointerEase; mouse.y += (mouse.ty - mouse.y) * pointerEase;
+  const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * (touchExploring ? 1 : 0.28);
+  const ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * (touchExploring ? 1 : 0.16);
   const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
   const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
   const asp = cv.width / cv.height, F = Math.min(2.6, 3.7 * asp);
@@ -648,8 +676,15 @@ function finale() {
 }
 document.addEventListener('pointerdown', e => {
   if (e.target.closest && e.target.closest('.controls')) return;
-  mouse.tx = e.clientX / W * 2 - 1;
-  mouse.ty = e.clientY / H * 2 - 1;
+  if (e.pointerType === 'touch') {
+    activeTouch = e.pointerId;
+    lastTouch = { x: e.clientX, y: e.clientY };
+    touchExploring = true;
+  } else {
+    touchExploring = false;
+    mouse.tx = e.clientX / W * 2 - 1;
+    mouse.ty = e.clientY / H * 2 - 1;
+  }
   explode(e.clientX, e.clientY);
   if (e.pointerType === 'touch' && navigator.vibrate) navigator.vibrate(12);
 });
