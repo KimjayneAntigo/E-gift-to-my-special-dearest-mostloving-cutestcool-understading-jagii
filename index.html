@@ -1,715 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy 1st Anniversary!!!💐💖</title>
-<meta name="description" content="An anniversary card: a forget-me-not (Myosotis) bouquet built from glowing points and lines, with interactive fireworks.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%99%3C/text%3E%3C/svg%3E">
-<style>
-  :root { --bg:#000; --gold:#ffd98a; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { height:100%; background:var(--bg); overflow:hidden; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-tap-highlight-color: transparent;
-    -webkit-user-select:none; user-select:none;
-    touch-action: none; cursor: crosshair;
-    -webkit-touch-callout: none;
-  }
-  #sky { position:fixed; inset:0; opacity:0; }
-  .run #sky { animation: fadeIn 1.5s ease forwards; }
-  @keyframes fadeIn { to { opacity:1 } }
-  #stars { position:absolute; inset:0; }
-  .star { position:absolute; border-radius:50%; background:#fff; opacity:.25; animation: twinkle var(--t,4s) ease-in-out var(--d,0s) infinite; }
-  @keyframes twinkle { 0%,100%{opacity:.1; transform:scale(.7)} 50%{opacity:.95; transform:scale(1.2)} }
-
-  canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; display:block; }
-  #fx { z-index:1; }
-  #gl { z-index:2; }
-
-  /* ---------- Title (padded so gradient-clipped italics never crop) ---------- */
-  .title {
-    position:fixed; left:0; right:0; z-index:3;
-    top: clamp(14px, 6vh, 70px);
-    text-align:center; padding:0 12px; pointer-events:none;
-    opacity:0; transform: translateY(26px) scale(.96); filter: blur(8px);
-  }
-  .run .title { animation: titleIn 1.5s cubic-bezier(.2,.7,.2,1) 5.5s forwards; }
-  @keyframes titleIn { to { opacity:1; transform:none; filter:blur(0) } }
-  .title h1 {
-    font-family: "Snell Roundhand","Apple Chancery","Lucida Calligraphy","URW Chancery L","Z003","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
-    font-style: italic; font-weight: 700; line-height:1.15; letter-spacing:.015em;
-    filter: drop-shadow(0 0 12px rgba(150,190,255,.45)) drop-shadow(0 2px 2px rgba(0,0,0,.6));
-    animation: floaty 6s ease-in-out 7s infinite;
-  }
-  .title h1 span {
-    display:block; color:#fff8ea; padding:.06em .18em .28em; margin-bottom:-.2em;
-    background: linear-gradient(100deg,#ffffff 0%,#fff1cf 30%,#ffffff 55%,#dbe8ff 80%,#ffffff 100%);
-    background-size:220% 100%;
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-    animation: shimmer 8s linear infinite;
-  }
-  .title .l1 { font-size:min(5.8vw, 3.8vh, 2.7rem); }
-  .title .l2 { font-size:min(11vw, 7.6vh, 5.2rem); }
-  @keyframes shimmer { to { background-position:-220% 0 } }
-  @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-
-  .controls { position:fixed; z-index:5; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
-  .controls button {
-    cursor:pointer; font:500 12.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    letter-spacing:.02em; color:#dfe8ff; padding:10px 15px; border-radius:999px;
-    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18);
-    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    opacity:.72; transition:opacity .2s, background .2s, transform .15s;
-  }
-  .controls button:hover { opacity:1; background:rgba(255,255,255,.14); }
-  .controls button:active { transform:scale(.96); }
-  .controls button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; opacity:1; }
-  @media (pointer: coarse) {
-    .controls button { min-height:44px; padding:12px 16px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .title h1, .title h1 span { animation:none !important; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy 1st Anniversary💌</title>
+  <meta name="description"
+    content="An interactive Midnight Blue Anniversary surprise for JagiiLottie — passcode polaroid, scroll-to-open envelope, mixtape, and glowing forget-me-not bouquet.">
+  <meta name="theme-color" content="#071226">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%99%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
 
-<div id="sky"><div id="stars"></div></div>
-<canvas id="fx"></canvas>
-<canvas id="gl" role="img" aria-label="A bouquet of blue forget-me-not flowers tied with a blue gingham ribbon, built from glowing points, under fireworks"></canvas>
+<body class="locked">
+  <!-- Subtle ambient starfield shared behind passcode & transitions -->
+  <div class="ambient-stars" id="ambientStars" aria-hidden="true"></div>
 
-<div class="title">
-  <h1><span class="l1">Happy Anniversary</span> <span class="l2">Lottie Powiee~</span></h1>
-</div>
+  <!-- ===================================================================
+       PAGE 1 · INTERACTIVE PASSCODE GATE WITH POLAROID
+       =================================================================== -->
+  <section id="gate" class="gate" aria-label="Passcode unlock screen">
+    <div class="gate-aurora" aria-hidden="true"></div>
+    <div class="gate-inner">
+      <!-- Left: Polaroid picture with stickers -->
+      <div class="polaroid-stage">
+        <div class="polaroid-card">
+          <img src="assets/bouquet-forgetmenot.png" alt="" class="sticker polaroid-bouquet" aria-hidden="true">
+          <img src="assets/bow-gingham.png" alt="" class="sticker polaroid-bow" aria-hidden="true">
+          <div class="polaroid-photo-wrap">
+            <img src="assets/polaroid.jpg" alt="Polaroid memory of JagiiLottie smiling at the museum"
+              class="polaroid-photo">
+          </div>
+          <div class="polaroid-caption">
+            <span class="polaroid-name"></span>
+            <span class="polaroid-date">2026. 3. 7</span>
+          </div>
+          <img src="assets/cat-sleeping.png" alt="" class="sticker polaroid-cat" aria-hidden="true">
+        </div>
+        <img src="assets/star-blue.png" alt="" class="sticker polaroid-star-a" aria-hidden="true">
+        <img src="assets/music-notes.png" alt="" class="sticker polaroid-notes" aria-hidden="true">
+      </div>
 
-<div class="controls">
-  <button id="btnFire" type="button" aria-label="Launch fireworks">✦ Launch Fireworks</button>
-  <button id="btnReplay" type="button" aria-label="Replay animation">↻ Replay Animation</button>
-</div>
+      <!-- Right: Glassmorphic passcode keypad -->
+      <div class="keypad-panel">
+        <div class="lock-badge" id="lockBadge" aria-hidden="true">
+          <svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect class="lock-body" x="4" y="11" width="16" height="10" rx="2.5"></rect>
+            <path class="lock-shackle" d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
 
-<noscript><p style="position:fixed;inset:auto 0 40% 0;text-align:center;color:#fff3d6;font-family:Georgia,serif;font-size:1.6rem">Happy 1st Anniversary JagiiLot 💙</p></noscript>
+        <p class="gate-eyebrow">the midnight stars are waiting for you</p>
+        <h1 class="gate-title">Enter the passcode</h1>
 
-<script>
+        <div class="pin-dots" id="pinDots" role="status" aria-live="polite" aria-label="0 of 4 digits entered">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
 
-const TAU = Math.PI * 2;
-const $ = s => document.querySelector(s);
-const cv = $('#gl');
-const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
+        <p class="pin-error" id="pinError" role="alert" aria-live="assertive"></p>
+        <p class="pin-hint">HINT? &middot; No Hint😌</p>
 
-let _s = 20261211;
-function rand() { _s = (_s * 1664525 + 1013904223) >>> 0; return _s / 4294967296; }
-const rnd = (a, b) => a + rand() * (b - a);
-const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
-const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
-const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const LIGHT = norm([-0.35, 0.55, 0.78]);
+        <div class="keypad" role="group" aria-label="Numeric keypad">
+          <button type="button" class="key" data-digit="1">1</button>
+          <button type="button" class="key" data-digit="2">2</button>
+          <button type="button" class="key" data-digit="3">3</button>
+          <button type="button" class="key" data-digit="4">4</button>
+          <button type="button" class="key" data-digit="5">5</button>
+          <button type="button" class="key" data-digit="6">6</button>
+          <button type="button" class="key" data-digit="7">7</button>
+          <button type="button" class="key" data-digit="8">8</button>
+          <button type="button" class="key" data-digit="9">9</button>
+          <span class="key-spacer" aria-hidden="true"></span>
+          <button type="button" class="key" data-digit="0">0</button>
+          <button type="button" class="key key-back" id="keyBack" aria-label="Delete last digit">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 6H9l-6 6 6 6h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"></path>
+              <path d="m16 10-4 4m0-4 4 4"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
-/* 16 floats per vertex: pos3 col3 vec3 seed flag cen3 birth dur */
-const PTS = [], HAIR = [], CONN = [], DUST = [];
-const surfSamples = [];
-const CUR = { cen: null, birth: 0, dur: 0.08 };
-const setCur = (cen, birth, dur) => { CUR.cen = cen; CUR.birth = birth; CUR.dur = dur; };
-function put(arr, p, c, v, seed, flag, birth) {
-  const cn = CUR.cen || p;
-  arr.push(p[0], p[1], p[2], c[0], c[1], c[2], v[0], v[1], v[2], seed, flag, cn[0], cn[1], cn[2], birth == null ? CUR.birth : birth, CUR.dur);
-}
+    <p class="gate-footer">made with all my hippocampus , for My Jagii~💖</p>
+  </section>
 
-function frame(center, axis) {
-  const Z = norm(axis);
-  let X = cross([0, 1, 0], Z); if (Math.hypot(...X) < 1e-3) X = [1, 0, 0]; X = norm(X);
-  const Y = cross(Z, X);
-  return {
-    pt: p => [center[0] + X[0] * p[0] + Y[0] * p[1] + Z[0] * p[2], center[1] + X[1] * p[0] + Y[1] * p[1] + Z[1] * p[2], center[2] + X[2] * p[0] + Y[2] * p[1] + Z[2] * p[2]],
-    dir: p => [X[0] * p[0] + Y[0] * p[1] + Z[0] * p[2], X[1] * p[0] + Y[1] * p[1] + Z[1] * p[2], X[2] * p[0] + Y[2] * p[1] + Z[2] * p[2]],
-  };
-}
+  <!-- ===================================================================
+       PAGES 2–4 · MAIN SCROLL EXPERIENCE (revealed after passcode 1227)
+       =================================================================== -->
+  <main id="journey" class="journey" hidden>
+    <!-- Scroll progress hairline -->
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
 
-/* ---- curved leaf surface (from the original petal sheet model) ---- */
-function leafSurface(o) {
-  const N = 140, R = new Float32Array(N + 1), Zt = new Float32Array(N + 1), PH = new Float32Array(N + 1);
-  let r = 0.03 * o.L, z = 0;
-  for (let i = 0; i <= N; i++) {
-    const u = i / N, ph = o.phi0 + o.a1 * u + o.a2 * u * u * u;
-    R[i] = r; Zt[i] = z; PH[i] = ph;
-    r += Math.sin(ph) * o.L / N; z += Math.cos(ph) * o.L / N;
-  }
-  const ca = Math.cos(o.az), sa = Math.sin(o.az);
-  const width = u => o.W * Math.pow(Math.sin(Math.PI * Math.pow(clamp(u, 0, 1), 0.78)), 0.72);
-  function pos(u, v) {
-    const uc = clamp(u, 0, 1), f = uc * N, i = Math.min(N - 1, f | 0), t = f - i;
-    const rr = R[i] + (R[i + 1] - R[i]) * t, zz = Zt[i] + (Zt[i + 1] - Zt[i]) * t, ph = PH[i] + (PH[i + 1] - PH[i]) * t;
-    const w = width(uc), nr = -Math.cos(ph), nz = Math.sin(ph);
-    const tw = o.tw * uc, ct = Math.cos(tw), st = Math.sin(tw);
-    const off = w * (-o.k * v * v + o.ruf * Math.sin(uc * o.fr + o.ph + v * 1.3) * v * v * smooth(0.15, 0.6, uc));
-    const sv = v * w, sideAmt = sv * ct - off * st, nAmt = sv * st + off * ct;
-    const rad = rr + nr * nAmt, zloc = zz + nz * nAmt, tang = sideAmt + o.bend * uc * uc * o.L;
-    return [ca * rad - sa * tang, sa * rad + ca * tang, zloc];
-  }
-  function inner(u) { const i = Math.round(clamp(u, 0, 1) * N), ph = PH[i]; return [-Math.cos(ph) * ca, -Math.cos(ph) * sa, Math.sin(ph)]; }
-  return { pos, width, inner };
-}
+    <!-- ===============================================================
+         PAGES 2 & 3 · SCROLL-TO-OPEN ENVELOPE & ANNIVERSARY LETTER
+         =============================================================== -->
+    <section id="envelopeTrack" class="envelope-track" aria-label="Special delivery envelope and anniversary letter">
+      <div class="envelope-sticky">
+        <div class="paper-bg" aria-hidden="true"></div>
+        <div class="paper-vignette" aria-hidden="true"></div>
 
-const LEAF_D = [0.08, 0.26, 0.07], LEAF_L = [0.34, 0.58, 0.18];
-function addLeaf(origin, axis, az, L, birth) {
-  const fr = frame(origin, axis);
-  const S = leafSurface({ L, W: L * 0.16, az, phi0: rnd(0.45, 0.8), a1: rnd(0.25, 0.6), a2: rnd(0, 0.5), tw: rnd(-.4, .4), bend: rnd(-.1, .1), k: 0.45, ruf: 0.04, fr: 9, ph: rnd(0, TAU) });
-  setCur(origin, birth, 0.9);
-  for (let i = 0; i < 5200; i++) {
-    const u = Math.pow(rand(), 0.85), v = rnd(-1, 1), av = Math.abs(v);
-    const P = S.pos(u, v), e = 0.004;
-    const Pu = S.pos(u + e, v), Pv = S.pos(u, v + e);
-    let nl = norm(cross(sub(Pu, P), sub(Pv, P)));
-    const ni = S.inner(u); if (dot(nl, ni) < 0) nl = [-nl[0], -nl[1], -nl[2]];
-    let n = fr.dir(nl); if (n[2] < 0) n = [-n[0], -n[1], -n[2]];
-    let c = mix3(LEAF_D, LEAF_L, 0.25 + 0.5 * rand() * u);
-    if (av < 0.07) c = mix3(c, LEAF_L, 0.65);
-    const sh = (0.4 + 0.8 * Math.max(0, dot(n, LIGHT))) * (0.85 + 0.3 * rand()) * (rand() < 0.04 ? 1.5 : 1);
-    put(PTS, fr.pt(P), c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
-  }
-  for (let i = 0; i < 170; i++) {                      // fine leaf hairs
-    const u = 0.06 + 0.94 * Math.pow(rand(), 0.8), v = rand() < 0.5 ? -1 : 1;
-    const P = S.pos(u, v), Q = S.pos(Math.min(1.02, u + 0.03 * rnd(-1, 2)), v * 1.3);
-    let d = norm(sub(Q, P)); d = norm([d[0] + rnd(-.45, .45), d[1] + rnd(-.45, .45), d[2] + rnd(-.45, .45)]);
-    const W = fr.pt(P), V = fr.dir(d).map(x => x * L * rnd(0.015, 0.04)), seed = rand();
-    put(HAIR, W, [0.45, 0.62, 0.32], V, seed, 0); put(HAIR, W, [0.75, 0.88, 0.6], V, seed, 1);
-  }
-}
+        <!-- Header above closed envelope (Page 2) -->
+        <header class="delivery-header" id="deliveryHeader">
+          <p class="delivery-kicker">Special Delivery For</p>
+          <h2 class="delivery-name">My Bestiee~</h2>
+        </header>
 
-/* ---- the forget-me-not: lily-style surface detail on a five-petal Myosotis ---- */
-const BLUES = [[0.30, 0.52, 0.96], [0.40, 0.64, 0.98], [0.26, 0.46, 0.92], [0.34, 0.56, 0.97]];
-const PALE = [0.88, 0.94, 1.0], VIOL = [0.52, 0.42, 0.94], DEEP = [0.10, 0.22, 0.78], NAVY = [0.06, 0.10, 0.46];
+        <!-- Center envelope + sticker collage + rising letter -->
+        <div class="envelope-scene" id="envelopeScene">
+          <!-- Decorative Midnight Blue stickers around envelope (inspired by Dilnoor collage) -->
+          <img src="assets/star-blue.png" alt="" class="sticker env-sticker s-star-tl" aria-hidden="true">
+          <img src="assets/heart-blue.png" alt="" class="sticker env-sticker s-heart-l" aria-hidden="true">
+          <img src="assets/bow-satin.png" alt="" class="sticker env-sticker s-bow-tr" aria-hidden="true">
+          <img src="assets/butterfly.png" alt="" class="sticker env-sticker s-butterfly" aria-hidden="true">
+          <img src="assets/books.png" alt="" class="sticker env-sticker s-books-bl" aria-hidden="true">
+          <img src="assets/headset.png" alt="" class="sticker env-sticker s-headset" aria-hidden="true">
+          <img src="assets/cat-face.png" alt="" class="sticker env-sticker s-cat-br" aria-hidden="true">
+          <img src="assets/guitar-electric.png" alt="" class="sticker env-sticker s-guitar-r" aria-hidden="true">
+          <img src="assets/moon-circle.png" alt="" class="sticker env-sticker s-moon-tl" aria-hidden="true">
+          <img src="assets/forgetmenot-sprig.png" alt="" class="sticker env-sticker s-sprig-r" aria-hidden="true">
+          <img src="assets/gifts.png" alt="" class="sticker env-sticker s-gifts-bl" aria-hidden="true">
 
-function addMyosotis(center, axis, R, delay) {
-  const fr = frame(center, axis);
-  setCur(center, delay, 0.8);
-  const base = rnd(0, TAU), B = BLUES[(rand() * BLUES.length) | 0];
-  for (let k = 0; k < 5; k++) {
-    const az = base + k * TAU / 5 + rnd(-.07, .07), ca = Math.cos(az), sa = Math.sin(az);
-    const tilt = rnd(-.05, .12), bow = rnd(.06, .14), curl = rnd(.05, .2), Wd = rnd(.34, .41), ph = rnd(0, TAU);
-    const fq = rnd(14, 24), ruf = rnd(.05, .12), tw = rnd(-.35, .35), ctw = Math.cos(tw), stw = Math.sin(tw);
-    const wd = u => Wd * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(clamp(u), 1.6))), 0.5) * (0.25 + 0.75 * smooth(0, 0.3, u));
-    // curled, ruffled, slightly twisted and notched petal sheet
-    const pos = (u, v) => {
-      const notch = 0.10 * Math.exp(-(v * v) / 0.03) * smooth(0.8, 1, u);
-      const r = R * (0.05 + 0.95 * u - notch * u), w = wd(u);
-      const lat0 = v * w * R, lat = lat0 * Math.pow(ctw, u), ruffle = ruf * Math.sin(u * fq + ph + v * 1.3) * v * v * smooth(0.25, 0.7, u) * w * R;
-      const z = R * (tilt * u + bow * u * u - curl * u * u * u + 0.14 * v * v * u * u - 0.05 * Math.exp(-(v * v) / 0.03) * smooth(0.1, 0.6, u)) + ruffle + lat0 * stw * u;
-      return [ca * r - sa * lat, sa * r + ca * lat, z];
-    };
-    const spots = [];
-    for (let i = 0; i < 26; i++) spots.push([0.1 + 0.55 * Math.pow(rand(), 1.2), rnd(-.8, .8), rnd(.016, .04) * R]);
-    for (let i = 0; i < 780; i++) {
-      const u = Math.pow(rand(), 0.85), v = rnd(-1, 1), av = Math.abs(v);
-      const P = pos(u, v), e = 0.008, Pu = pos(u + e, v), Pv = pos(u, v + e);
-      let nl = norm(cross(sub(Pu, P), sub(Pv, P))); if (nl[2] < 0) nl = [-nl[0], -nl[1], -nl[2]];
-      const n = fr.dir(nl), w = wd(u);
-      let c = mix3(mix3(DEEP, B, smooth(0.1, 0.55, u)), PALE, smooth(0.55, 1, u) * 0.3);        // deep at the base, lighter outward
-      c = mix3(c, PALE, (1 - smooth(0.2, 0.6, u)) * (1 - smooth(0, 0.35, av)) * 0.6);          // pale star down each petal
-      c = mix3(c, [1, 1, 1], 1 - smooth(0.08, 0.30, u));                                      // white throat
-      for (let q = -2; q <= 2; q++) { const dv = v - q * 0.26; if (Math.abs(dv) < 0.03 * (1 - 0.5 * u)) c = mix3(c, PALE, 0.35 * smooth(0.1, 0.3, u) * (1 - smooth(0.7, 1, u))); }   // veins
-      c = mix3(c, VIOL, smooth(0.86, 1, u) * 0.25 * (1 - smooth(0.9, 1, av)));                // violet tip
-      c = mix3(c, PALE, smooth(0.84, 1, av) * 0.55 + smooth(0.92, 1, u) * 0.3);                // pale fuzzy rim
-      for (let s2 = 0; s2 < spots.length; s2++) {                                              // speckles
-        const sp = spots[s2], du = (u - sp[0]) * R, dv = (v - sp[1]) * w * R;
-        if (du * du * 0.5 + dv * dv < sp[2] * sp[2]) { c = mix3(c, NAVY, 0.7); break; }
-      }
-      let sh = (0.42 + 0.85 * Math.max(0, dot(n, LIGHT))) * (0.55 + 0.45 * smooth(0, 0.3, u)) * (0.84 + 0.3 * rand());
-      if (rand() < 0.04) sh *= 1.5;                                                            // sparkle grains
-      const W = fr.pt(P);
-      put(PTS, W, c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
-      const backP = [P[0], P[1], P[2] - R * 0.018];
-      put(PTS, fr.pt(backP), c.map(x => Math.min(1, x * sh * 0.82)), [0, 0, 0], rand(), 1);
-      if (i % 9 === 0) surfSamples.push(W);
-    }
-    for (let i = 0; i < 120; i++) {                                                            // soft white fuzz
-      const u = 0.06 + 0.94 * Math.pow(rand(), 0.8), v = rand() < 0.75 ? (rand() < 0.5 ? -1 : 1) : rnd(-1, 1);
-      const P = pos(u, v), Q = pos(Math.min(1.02, u + 0.03 * rnd(-1, 2)), v * 1.3);
-      let d = norm(sub(Q, P)); d = norm([d[0] + rnd(-.45, .45), d[1] + rnd(-.45, .45), d[2] + rnd(-.3, .5)]);
-      const W = fr.pt(P), V = fr.dir(d).map(x => x * R * rnd(0.08, 0.18) * (rand() < 0.1 ? 2 : 1)), seed = rand();
-      put(HAIR, W, [0.72, 0.86, 1], V, seed, 0); put(HAIR, W, [1, 1, 1], V, seed, 1);
-    }
-  }
-  // centre: yellow eye, white ring, dark dot ...
-  for (let i = 0; i < 300; i++) {
-    const rr = 0.16 * R * Math.sqrt(rand()), a = rnd(0, TAU);
-    const z = R * (0.035 + 0.05 * (1 - Math.pow(rr / (0.16 * R), 2)));
-    const c = mix3([0.98, 0.74, 0.08], [1, 0.88, 0.3], rand() * 0.6), sh = rnd(0.85, 1.15);
-    const centerP = [rr * Math.cos(a), rr * Math.sin(a), z];
-    put(PTS, fr.pt(centerP), c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
-    put(PTS, fr.pt([centerP[0], centerP[1], -R * 0.018]), c.map(x => Math.min(1, x * sh * 0.82)), [0, 0, 0], rand(), 1);
-  }
-  for (let i = 0; i < 220; i++) {
-    const rr = R * rnd(0.16, 0.30), a = rnd(0, TAU), sh = rnd(0.9, 1.1);
-    put(PTS, fr.pt([rr * Math.cos(a), rr * Math.sin(a), R * 0.03]), [1 * sh, 0.97 * sh, 0.9 * sh].map(x => Math.min(1, x)), [0, 0, 0], rand(), 0);
-  }
-  // ... and tiny stamens, like the lily's, in miniature
-  const sb = rnd(0, TAU);
-  for (let k = 0; k < 5; k++) {
-    const a = sb + k * TAU / 5 + rnd(-.2, .2), ca = Math.cos(a), sa = Math.sin(a), len = R * rnd(0.28, 0.4), spread = rnd(0.35, 0.55);
-    const at = t => [ca * spread * len * t * t, sa * spread * len * t * t, R * 0.06 + len * t * (1 - 0.15 * t)];
-    for (let i = 0; i < 55; i++) {
-      const t = rand(), p = at(t), j = 0.004 * R;
-      put(PTS, fr.pt([p[0] + rnd(-j, j), p[1] + rnd(-j, j), p[2] + rnd(-j, j)]), mix3([0.8, 0.88, 0.4], [0.97, 0.82, 0.2], t), [0, 0, 0], rand(), 0);
-    }
-    const tip = at(1);
-    for (let i = 0; i < 70; i++) {
-      const th = rnd(0, TAU), ph2 = Math.acos(rnd(-1, 1)), rr = 0.038 * R;
-      put(PTS, fr.pt([tip[0] + rr * Math.sin(ph2) * Math.cos(th), tip[1] + rr * Math.sin(ph2) * Math.sin(th), tip[2] + rr * Math.cos(ph2) * 1.4]), mix3([0.85, 0.5, 0.1], [1, 0.8, 0.25], rand()), [0, 0, 0], rand(), 0);
-    }
-  }
-  for (let i = 0; i < 40; i++) {
-    const rr = 0.035 * R * Math.sqrt(rand()), a = rnd(0, TAU);
-    put(PTS, fr.pt([rr * Math.cos(a), rr * Math.sin(a), R * 0.085]), [0.09, 0.1, 0.04], [0, 0, 0], rand(), 0);
-  }
-}
+          <!-- "MEMORIES" letter tiles below envelope -->
+          <div class="memories-tiles env-sticker" aria-hidden="true">
+            <span>M</span><span>E</span><span>M</span><span>O</span><span>R</span><span>I</span><span>E</span><span>S</span>
+          </div>
 
-/* ---- unopened buds: pink-violet, green calyx (as in the photos) ---- */
-function addBud(center, axis, L, birth) {
-  const fr = frame(center, axis);
-  setCur(center, birth, 0.6);
-  const tint = rand();
-  for (let i = 0; i < 420; i++) {
-    const s = rand(), th = rnd(0, TAU);
-    const rad = 0.2 * L * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.7)), 0.8);
-    const p = fr.pt([rad * Math.cos(th), rad * Math.sin(th), s * L]);
-    let n = fr.dir(norm([Math.cos(th), Math.sin(th), 0.25 - s * 0.5])); if (n[2] < 0) n = n.map(x => -x);
-    let c = mix3([0.78, 0.45, 0.88], [0.5 + 0.3 * tint, 0.45, 0.95], rand() * 0.6);
-    c = mix3([0.18, 0.4, 0.14], c, smooth(0.15, 0.45, s));
-    const sh = (0.45 + 0.8 * Math.max(0, dot(n, LIGHT))) * rnd(0.85, 1.15);
-    put(PTS, p, c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
-  }
-}
+          <!-- The realistic interactive envelope (hover wiggle lives on .envelope-hover) -->
+          <div class="envelope-hover is-wiggle-ready" id="envelopeHover">
+            <div class="envelope-wrap" id="envelopeWrap">
+              <!-- Back interior pocket with midnight-blue & gold star lining -->
+              <div class="env-back" aria-hidden="true">
+                <div class="env-liner"></div>
+              </div>
 
-/* ---- thin tube along a parametric path; points appear root->tip ---- */
-function addTube(fn, rad, n, b0, grow, green) {
-  setCur(null, b0, 0.1);
-  for (let i = 0; i < n; i++) {
-    const t = rand(), c = fn(t), c2 = fn(Math.min(1, t + 0.01));
-    const T = norm(sub(c2, c)), h = Math.abs(T[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
-    const N = norm(cross(T, h)), Bn = cross(T, N), th = rnd(0, TAU), cs = Math.cos(th), sn = Math.sin(th);
-    const nn = [N[0] * cs + Bn[0] * sn, N[1] * cs + Bn[1] * sn, N[2] * cs + Bn[2] * sn];
-    const p = [c[0] + nn[0] * rad, c[1] + nn[1] * rad, c[2] + nn[2] * rad];
-    const sh = (0.35 + 0.8 * Math.max(0, dot(nn, LIGHT))) * rnd(0.8, 1.15), g = green;
-    put(PTS, p, [g[0] * sh, g[1] * sh, g[2] * sh], [0, 0, 0], rand(), 0, b0 + t * grow);
-  }
-}
+              <!-- Animated top flap hinged on top edge (rotates open smoothly in 3D) -->
+              <div class="env-flap-hinge" id="envFlapHinge" aria-hidden="true">
+                <div class="env-flap-face env-flap-front"></div>
+                <div class="env-flap-face env-flap-back"></div>
+              </div>
 
-/* ---- blue gingham ribbon: band, bow loops and tails ---- */
-function gingham(a, b) {
-  const x = Math.floor(a) & 1, y = Math.floor(b) & 1;
-  return x && y ? [0.10, 0.26, 0.80] : (x || y) ? [0.50, 0.65, 0.97] : [0.95, 0.96, 1.0];
-}
-function ribbonStrip(pathFn, halfW, n, cell, birth, lenScale) {
-  setCur(null, birth, 0.7);
-  for (let i = 0; i < n; i++) {
-    const s = rand(), v = rnd(-1, 1), q = pathFn(s);
-    const p = [q.p[0] + q.a[0] * halfW * v, q.p[1] + q.a[1] * halfW * v, q.p[2] + q.a[2] * halfW * v + rnd(-.004, .004)];
-    const c = gingham(s * lenScale / cell, (v * 0.5 + 0.5) * halfW * 2 / cell);
-    const sh = (0.62 + 0.55 * Math.max(0, dot(q.n, LIGHT))) * rnd(0.92, 1.08);
-    put(PTS, p, c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
-  }
-}
+              <!-- Page 3: Realistic cotton stationery letter (slides up out of pocket, then sits in FRONT!) -->
+              <article class="letter-card" id="letterCard" aria-label="Anniversary letter for JagiiLottie">
+                <div class="letter-inner">
+                  <img src="assets/vinyl-midnights.png" alt="" class="letter-vinyl" aria-hidden="true">
+                  <img src="assets/flower-anemone.png" alt="" class="letter-flower" aria-hidden="true">
+                  <p class="letter-kicker">1st Anniversary</p>
+                  <h2 class="letter-heading">Happy Anniversary JagiiLottie</h2>
+                  <div class="letter-divider" aria-hidden="true">
+                    <span></span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                      <path
+                        d="M12 2.4c-1.8 0-3.1 1.7-2.6 3.5C7.6 5.2 5.7 6.3 5.7 8.1c0 1.9 1.7 3.1 3.5 2.7-.5 1.8.6 3.6 2.4 3.6 1.7 0 2.9-1.8 2.4-3.6 1.8.4 3.5-.8 3.5-2.7 0-1.8-1.9-2.9-3.7-2.2.5-1.8-.8-3.5-1.8-3.5z"
+                        transform="translate(0 3)" />
+                    </svg>
+                    <span></span>
+                  </div>
+                  <p class="letter-sign">Yours Dearest,<br><span>Kimmy The Mysterious Forgettabols💖</span>
+                  </p>
+                </div>
+              </article>
 
-const BUNDLE_Y = -1.25;
-function addRibbon() {
-  const yb = BUNDLE_Y, rb = 0.14, hw = 0.1, b0 = 2.6;
-  ribbonStrip(s => { const th = s * TAU; return { p: [rb * Math.cos(th), yb, rb * Math.sin(th)], a: [0, 1, 0], n: [Math.cos(th), 0, Math.sin(th)] }; }, hw, 4200, 0.035, b0, TAU * rb);
-  const knot = [0, yb + 0.01, rb + 0.035];
-  setCur(null, b0 + 0.1, 0.7);
-  for (let i = 0; i < 900; i++) {                                                      // knot
-    const th = rnd(0, TAU), ph = Math.acos(rnd(-1, 1)), r = 0.052;
-    const p = [knot[0] + r * Math.sin(ph) * Math.cos(th) * 1.1, knot[1] + r * Math.cos(ph) * 1.2, knot[2] + r * Math.sin(ph) * Math.sin(th) * 0.8];
-    const c = gingham(th * 2.2, ph * 2.8); put(PTS, p, c.map(x => x * rnd(0.85, 1.05)), [0, 0, 0], rand(), 0);
-  }
-  for (const m of [-1, 1]) {                                                           // bow loops
-    const ang = 0.42, dirL = [m * Math.cos(ang), Math.sin(ang), 0], perp = [-dirL[1], dirL[0], 0];
-    const a = 0.2, b = 0.095, cen = [knot[0] + dirL[0] * a, knot[1] + dirL[1] * a, knot[2] + 0.015];
-    ribbonStrip(s => {
-      const th = Math.PI + s * TAU, C = Math.cos(th), S = Math.sin(th);
-      const p = [cen[0] + dirL[0] * a * C + perp[0] * b * S, cen[1] + dirL[1] * a * C + perp[1] * b * S, cen[2] + 0.025 * Math.sin(s * TAU * 2)];
-      const T = [-dirL[0] * a * S + perp[0] * b * C, -dirL[1] * a * S + perp[1] * b * C, 0];
-      const Nn = norm([T[1], -T[0], 0]);
-      return { p, a: Nn, n: [0, 0, 1] };
-    }, 0.05, 2600, 0.035, b0 + 0.15, TAU * (a + b) * 0.5);
-  }
-  for (const m of [-1, 1]) {                                                           // tails
-    const ph = rnd(0, TAU), L = rnd(0.55, 0.68);
-    ribbonStrip(s => ({
-      p: [knot[0] + m * (0.035 + 0.15 * s) + 0.03 * Math.sin(s * 5 + ph), knot[1] - s * L, knot[2] + 0.04 + 0.05 * Math.sin(s * 3 + ph)],
-      a: norm([1, 0.12 * m, 0.1]), n: [0, 0, 1]
-    }), 0.05 + 0.012, 2300, 0.035, b0 + 0.25, L);
-  }
-}
+              <!-- Front triangular pocket folds with realistic paper crease & edge shadows -->
+              <div class="env-fold-left" aria-hidden="true"></div>
+              <div class="env-fold-right" aria-hidden="true"></div>
+              <div class="env-fold-bottom" aria-hidden="true"></div>
+              <div class="env-crease-lines" aria-hidden="true"></div>
 
-/* ---- the whole bouquet ---- */
-function buildScene() {
-  const root = [0, BUNDLE_Y, 0];
-  const NC = 20, clusters = [], flowerSpecs = [];
-  for (let i = 0; i < NC; i++) {
-    const u = Math.sqrt((i + 0.5) / NC) * 0.95, phi = i * 2.39996 + 0.4, hFac = Math.sqrt(Math.max(0, 1 - u * u));
-    const base = [0.8 * u * Math.cos(phi), 0.12 + 0.85 * hFac + rnd(-.06, .06), 0.55 * u * Math.sin(phi)];
-    const out = norm([base[0] * 1.2, 0.3 + 0.6 * hFac, base[2] * 1.2 + 0.25]), len = rnd(0.38, 0.55);
-    const bp = s => [base[0] + out[0] * len * s, base[1] + out[1] * len * s - 0.15 * s * s, base[2] + out[2] * len * s];
-    clusters.push({ base, bp, out, len, d: 1.5 + i * 0.03 });
-    const ss = rand() < 0.3 ? [0.45, 0.8] : [0.3, 0.58, 0.86];
-    ss.forEach(sv => {
-      const pos = bp(sv), R = rnd(0.2, 0.27) * (1 - 0.2 * sv);
-      const ax = norm([out[0] * 0.8 + rnd(-.3, .3), out[1] * 0.4 + rnd(-.1, .25), 0.9 + rnd(-.1, .3)]);
-      flowerSpecs.push({ pos, ax, R, k: Math.hypot(pos[0], pos[1] - BUNDLE_Y, pos[2]) + rnd(0, 0.5) });
-    });
-  }
-  // stems + branches
-  clusters.forEach((cl, j) => {
-    const a = rnd(0, TAU), r = 0.07, ox = r * Math.cos(a), oz = r * Math.sin(a);
-    const P0 = [ox * 2.4, -1.95, oz * 2.4], P1 = [ox * 0.4, BUNDLE_Y + 0.05, oz * 0.4];
-    const P2 = [cl.base[0] * 0.3 + ox * 0.3, -0.55 + (cl.base[1] + 0.3) * 0.35, cl.base[2] * 0.3 + oz * 0.3], P3 = cl.base;
-    const bez = t => { const m = 1 - t; return [0, 1, 2].map(q => m * m * m * P0[q] + 3 * m * m * t * P1[q] + 3 * m * t * t * P2[q] + t * t * t * P3[q]); };
-    addTube(bez, 0.0125, 900, cl.d, 1.1, [0.2, 0.46, 0.14]);
-    addTube(cl.bp, 0.0085, 380, cl.d + 1.1, 0.5, [0.24, 0.5, 0.16]);
-  });
-  // leaves (big lance leaves around the bundle)
-  const leaves = [
-    { o: [0.03, -0.9, 0.08], a: [0.15, 1, 0.2], az: 0.4, L: 1.15 },
-    { o: [-0.03, -0.85, 0.05], a: [-0.2, 1, 0.25], az: 2.6, L: 1.05 },
-    { o: [0.05, -0.7, -0.02], a: [0.3, 1, -0.1], az: 4.9, L: 0.95 },
-    { o: [-0.05, -0.7, 0.06], a: [-0.3, 1, 0.15], az: 1.4, L: 0.85 },
-    { o: [0.0, -1.05, 0.09], a: [0.05, 1, 0.3], az: 3.7, L: 0.9 },
-    { o: [0.04, -0.55, 0.0], a: [0.1, 1, 0.05], az: 5.8, L: 0.8 },
-    { o: [0.02, -0.35, 0.1], a: [0.25, 1, 0.45], az: 0.9, L: 0.7 },
-    { o: [-0.02, -0.3, 0.08], a: [-0.3, 1, 0.45], az: 3.1, L: 0.68 },
-    { o: [0.0, -0.2, 0.1], a: [0.0, 1, 0.55], az: 4.4, L: 0.6 },
-  ];
-  leaves.forEach((l, i) => addLeaf(l.o, l.a, l.az, l.L, 2.4 + i * 0.14));
-  addRibbon();
-  // flowers: bloom wave rising from the bundle
-  flowerSpecs.slice().sort((a, b) => a.k - b.k).forEach((f, rank, arr) => { f.delay = 3.0 + 1.9 * rank / (arr.length - 1); });
-  flowerSpecs.forEach(f => addMyosotis(f.pos, f.ax, f.R, f.delay));
-  // buds at branch tips and in between
-  clusters.forEach(cl => {
-    [0.99, 0.7].forEach(sv => {
-      const p = cl.bp(sv), side = norm(cross(cl.out, [0, 0, 1])), sg = rand() < 0.5 ? -1 : 1, off = rnd(0.09, 0.14);
-      const d = norm([cl.out[0] + side[0] * sg * 0.5, cl.out[1] + 0.3, cl.out[2] + 0.2]);
-      addBud([p[0] + side[0] * sg * off, p[1] + 0.02, p[2] + side[2] * sg * off], d, rnd(0.06, 0.1), 3.3 + rand() * 1.5);
-    });
-  });
+              <!-- Forget-me-not flower wax seal stamp (real uploaded image) -->
+              <button type="button" class="wax-seal" id="waxSeal" aria-label="Scroll or tap to open envelope">
+                <img src="assets/wax-seal.png" alt="Forget-me-not wax seal stamp" class="wax-seal-img" draggable="false">
+              </button>
+            </div>
+          </div>
+        </div>
 
-  // silver web: long horizontal strands that streak behind the blossoms (as in the lily sketch)
-  const bins = new Map(), bh = 0.022;
-  surfSamples.forEach((p, i) => { const k = Math.floor(p[1] / bh); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(i); });
-  let made = 0, guard = 0;
-  while (made < 6500 && guard++ < 300000) {
-    const a = surfSamples[rand() * surfSamples.length | 0];
-    const row = bins.get(Math.floor(a[1] / bh) + (rand() * 3 | 0) - 1); if (!row) continue;
-    const b = surfSamples[row[rand() * row.length | 0]], dx = Math.abs(a[0] - b[0]);
-    if (dx < 0.3 || dx > 1.5) continue;
-    const z = Math.min(a[2], b[2]) - rnd(0.15, 0.4), g = rnd(0.3, 0.9);
-    const mid = [(a[0] + b[0]) / 2, a[1], z], col = [g, g * 0.97, g * 0.95], bt = 4.6 + rand() * 1.4;
-    setCur(mid, bt, 0.9);
-    put(CONN, [a[0], a[1], z], col, [0, 0, 0], rand(), 0); put(CONN, [b[0], b[1], z], col, [0, 0, 0], rand(), 0);
-    made++;
-  }
-  // drifting dust
-  for (let i = 0; i < 1300; i++) {
-    const p = [rnd(-1, 1) * 1.9, rnd(-1.9, 1.9), rnd(-1, 1) * 1.1];
-    if (Math.hypot(p[0] / 1.2, (p[1] - 0.4) / 1.4) < 0.7 && rand() < 0.7) continue;
-    setCur(null, 3 + rand() * 3.5, 0.6);
-    const c = rand() < 0.5 ? [0.9, 0.95, 1] : rand() < 0.5 ? [0.6, 0.78, 1] : [1, 0.92, 0.7];
-    put(DUST, p, c, [0, 0, 0], rand(), 0);
-  }
-}
+        <!-- Scroll cue (Page 2 -> Page 3) -->
+        <button type="button" class="scroll-cue cue-open" id="cueOpen">
+          <span>scroll to open</span>
+          <span class="cue-arrow" aria-hidden="true">↓</span>
+        </button>
 
-/* ============================ WebGL ============================ */
-const VS = `
-attribute vec3 aPos, aCol, aVec, aCen; attribute vec2 aSF, aTm;
-uniform mat3 uR; uniform vec3 uPiv;
-uniform float uT, uK, uF, uAsp, uPs, uAlpha, uBias, uHair, uOff, uTw, uSz;
-varying vec4 vC;
-vec3 flow(vec3 p, float t){
-  return vec3(
-    sin(p.y*1.9 + t*0.55) + 0.6*sin(p.z*3.1 + p.x*1.3 + t*0.37),
-    sin(p.x*2.2 + t*0.47 + 1.7) + 0.6*sin(p.z*2.7 - t*0.41 + p.y*0.9),
-    sin(p.x*2.9 + p.y*1.1 + t*0.43) + 0.6*sin(p.y*2.5 - t*0.52));
-}
-float eob(float x){ x = clamp(x, 0.0, 1.0); float d = x - 1.0; return 1.0 + 2.70158*d*d*d + 1.70158*d*d; }
-void main(){
-  float age = uK - aTm.x;
-  float e = eob(age / aTm.y);
-  if (age < 0.0 || e < 0.04) { gl_Position = vec4(3.0,3.0,3.0,1.0); gl_PointSize = 0.0; vC = vec4(0.0); return; }
-  float s = aSF.x, tip = aSF.y;
-  vec3 p = aPos;
-  p += 0.045 * flow(p, uT);                                   // slow breathing wobble
-  p += 0.012 * flow(p*3.7 + 4.0, uT*1.9);                     // finer ripple
-  p += 0.0035 * vec3(sin(uT*2.3 + s*90.0), cos(uT*2.9 + s*70.0), sin(uT*1.7 + s*50.0));  // grain shimmer
-  vec3 hv = aVec * uHair * (0.7 + 0.5*sin(uT*1.4 + s*40.0));
-  hv += length(aVec) * 0.4 * vec3(sin(uT*2.1 + s*61.0), cos(uT*1.7 + s*47.0), sin(uT*1.3 + s*29.0));
-  p += tip * hv;
-  p = aCen + (p - aCen) * e;                                  // grow / pop in from its own centre
-  vec3 q = uR * (p - uPiv) + uPiv;
-  float w = 6.0 - q.z;
-  gl_Position = vec4(q.x*uF/uAsp, (q.y + uOff)*uF, (-q.z*0.15 - uBias)*w, w);
-  gl_PointSize = uPs * uSz * 6.0 / w;
-  float tw = mix(1.0, 0.2 + 0.8*pow(abs(sin(uT*1.6 + s*60.0)), 3.0), uTw);
-  vC = vec4(aCol, uAlpha * (1.0 - 0.45*tip) * tw * min(1.0, e));
-}`;
-const FS = `precision mediump float; varying vec4 vC; void main(){ gl_FragColor = vec4(vC.rgb * vC.a, vC.a); }`;
-let prog, loc = {}, U = {}, B = {};
-function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
-function initGL() {
-  prog = gl.createProgram();
-  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(prog); gl.useProgram(prog);
-  for (const n of ['aPos', 'aCol', 'aVec', 'aCen', 'aSF', 'aTm']) loc[n] = gl.getAttribLocation(prog, n);
-  for (const n of ['uR', 'uPiv', 'uT', 'uK', 'uF', 'uAsp', 'uPs', 'uAlpha', 'uBias', 'uHair', 'uOff', 'uTw', 'uSz']) U[n] = gl.getUniformLocation(prog, n);
-  const buf = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return { b, n: arr.length / 16 }; };
-  B = { pts: buf(PTS), hair: buf(HAIR), conn: buf(CONN), dust: buf(DUST) };
-}
-function bind(o) {
-  gl.bindBuffer(gl.ARRAY_BUFFER, o.b); const S = 64;
-  gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, S, 0);
-  gl.enableVertexAttribArray(loc.aCol); gl.vertexAttribPointer(loc.aCol, 3, gl.FLOAT, false, S, 12);
-  gl.enableVertexAttribArray(loc.aVec); gl.vertexAttribPointer(loc.aVec, 3, gl.FLOAT, false, S, 24);
-  gl.enableVertexAttribArray(loc.aSF); gl.vertexAttribPointer(loc.aSF, 2, gl.FLOAT, false, S, 36);
-  gl.enableVertexAttribArray(loc.aCen); gl.vertexAttribPointer(loc.aCen, 3, gl.FLOAT, false, S, 44);
-  gl.enableVertexAttribArray(loc.aTm); gl.vertexAttribPointer(loc.aTm, 2, gl.FLOAT, false, S, 56);
-}
+        <!-- Scroll cue (Page 3 -> Page 4) -->
+        <button type="button" class="scroll-cue cue-next" id="cueNext">
+          <span>scroll to next page</span>
+          <span class="cue-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
 
-/* ======================== layout / stars ======================== */
-const fx = $('#fx'), fctx = fx.getContext('2d');
-let W = 0, H = 0, DPR = 1;
-function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight;
-  for (const c of [fx, cv]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
-  fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  if (gl) gl.viewport(0, 0, cv.width, cv.height);
-}
-function buildStars() {
-  const box = $('#stars'); box.innerHTML = '';
-  const n = Math.round(Math.max(70, Math.min(170, innerWidth * innerHeight / 9000)));
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement('i'); s.className = 'star';
-    const size = Math.random() < .1 ? 2 + Math.random() : .7 + Math.random() * 1.1;
-    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${size}px;height:${size}px;--t:${2.4+Math.random()*3.6}s;--d:${Math.random()*6}s;` + (Math.random() < .2 ? 'background:#cfe0ff;' : '');
-    box.appendChild(s);
-  }
-}
+    <!-- ===============================================================
+         PAGE 4 · ORCHESTRA STAGE ("SURPRISE")
+         =============================================================== -->
+    <section id="stage" class="stage-section" aria-label="Orchestra stage surprise">
+      <div class="paper-bg" aria-hidden="true"></div>
+      <div class="paper-vignette" aria-hidden="true"></div>
 
-/* ============================ fireworks ============================ */
-const prnd = (a, b) => a + Math.random() * (b - a);
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const lerp = (a, b, t) => a + (b - a) * t;
-const FC = { teal: [110,255,226], pink: [255,183,213], hot: [255,120,200], red: [255,45,75], lime: [214,255,120], gold: [255,217,138], sky: [135,206,250], lav: [201,182,255], white: [255,255,255] };
-const SETS = [[FC.teal, FC.hot, FC.lime], [FC.gold, FC.white, FC.pink], [FC.sky, FC.lav, FC.white], [FC.pink, FC.lav, FC.gold], [FC.teal, FC.sky, FC.white], [FC.gold, FC.sky, FC.pink]];
-const parts = [], rockets = [], MAXP = 3200;
-function addP(x, y, vx, vy, life, c1, c2, w, o) {
-  if (parts.length >= MAXP) return; o = o || {};
-  parts.push({ x, y, px: x, py: y, vx, vy, life, max: life, c1, c2, w, drag: o.drag == null ? 1.9 : o.drag, grav: o.grav == null ? 150 : o.grav, emit: !!o.emit });
-}
-function explode(x, y, kind) {
-  const sc = Math.max(.65, Math.min(1.25, Math.min(W, H) / 700)), small = W < 600 ? .7 : 1;
-  kind = kind || pick(['chrys','chrys','chrys','chrys','ring','double','willow','heart']);
-  const set = pick(SETS);
-  fctx.globalCompositeOperation = 'lighter';
-  const fr = 120 * sc, g = fctx.createRadialGradient(x, y, 0, x, y, fr);
-  g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.25, `rgba(${set[0].join(',')},.35)`); g.addColorStop(1, 'rgba(0,0,0,0)');
-  fctx.fillStyle = g; fctx.fillRect(x - fr, y - fr, fr * 2, fr * 2);
-  const colorsFor = () => { const a = pick(set); let b = pick(set); if (b === a) b = FC.white; return [a, b]; };
-  if (kind === 'heart') {
-    const n = Math.round(170 * small), f = 11 * sc;
-    for (let i = 0; i < n; i++) {
-      const t = i / n * Math.PI * 2, st = Math.sin(t), ct = Math.cos(t);
-      const hx = 16 * st * st * st, hy = 13 * ct - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-      const dx = 48 * st * st * ct, dy = 13 * st - 10 * Math.sin(2 * t) - 6 * Math.sin(3 * t) - 4 * Math.sin(4 * t);
-      const tangent = Math.atan2(dy, dx), speed = prnd(8, 20);
-      const c1 = i % 5 === 0 ? FC.white : FC.red, c2 = i % 5 === 0 ? FC.hot : (rand() < .5 ? FC.hot : FC.red);
-      addP(x + hx * f, y - hy * f, Math.cos(tangent) * speed, Math.sin(tangent) * speed, prnd(1.8, 2.3), c1, c2, 2, { grav: 0, drag: 0.7 });
-    }
-  } else if (kind === 'ring') {
-    const n = Math.round(100 * small), tilt = prnd(.3, 1), v = 300 * sc, [a, b] = colorsFor();
-    for (let i = 0; i < n; i++) { const t = i / n * 6.2832; addP(x, y, Math.cos(t) * v, Math.sin(t) * v * tilt, prnd(1.8, 2.3), a, b, 1.9, { grav: 90, drag: 1.8 }); }
-    for (let i = 0; i < 50 * small; i++) { const t = prnd(0, 6.283), s = prnd(.15, .55) * 280 * sc, cc = colorsFor(); addP(x, y, Math.cos(t) * s, Math.sin(t) * s, prnd(1.3, 1.9), cc[0], cc[1], 1.5); }
-  } else if (kind === 'willow') {
-    const n = Math.round(120 * small);
-    for (let i = 0; i < n; i++) { const t = prnd(0, 6.283), s = prnd(.3, 1) * 270 * sc; addP(x, y, Math.cos(t) * s, Math.sin(t) * s, prnd(3, 4), FC.gold, Math.random() < .5 ? FC.white : FC.pink, 1.7, { drag: 1.25, grav: 120, emit: true }); }
-  } else {
-    const n = Math.round(prnd(160, 215) * small), max = 345 * sc, inner = colorsFor();
-    for (let i = 0; i < n; i++) {
-      const t = prnd(0, 6.283), s = prnd(.25, 1) * max, cc = kind === 'double' && s < max * .55 ? inner : colorsFor();
-      addP(x, y, Math.cos(t) * s, Math.sin(t) * s, prnd(1.9, 2.9), cc[0], cc[1], prnd(1.5, 2.2));
-    }
-    for (let i = 0; i < 16; i++) { const t = prnd(0, 6.283), s = prnd(20, 90) * sc; addP(x, y, Math.cos(t) * s, Math.sin(t) * s, prnd(.6, 1), FC.white, set[0], 1.6, { drag: 2.4 }); }
-  }
-}
-function rocket(tx, ty, kind) {
-  if (tx == null) tx = prnd(W * .08, W * .92);
-  if (ty == null) ty = prnd(H * .1, H * .46);
-  rockets.push({ sx: tx + prnd(-50, 50), sy: H + 8, tx, ty, t: 0, dur: prnd(.9, 1.3), kind, x: tx, y: H, px: tx, py: H });
-}
-const salvo = (n, wide) => { for (let i = 0; i < n; i++) later(() => rocket(wide ? W * (i + .5) / n + prnd(-W * .04, W * .04) : null), i * 140 + prnd(0, 80)); };
-const MODES = { low: [1700, 3200], mid: [1000, 2200], high: [230, 640] };
-let mode = 'low', loopTimer = null, timers = [];
-const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
-function loop() {
-  clearTimeout(loopTimer);
-  const m = MODES[mode];
-  loopTimer = setTimeout(() => { if (!document.hidden) { rocket(); if (mode === 'high' && Math.random() < .4) later(() => rocket(), 160); } loop(); }, prnd(m[0], m[1]));
-}
-function setMode(m) { mode = m; loop(); }
-function stepFireworks(dt) {
-  fctx.globalCompositeOperation = 'destination-out';
-  fctx.fillStyle = `rgba(0,0,0,${(1 - Math.exp(-dt * 5.5)).toFixed(3)})`;
-  fctx.fillRect(0, 0, W, H);
-  fctx.globalCompositeOperation = 'lighter'; fctx.lineCap = 'round';
-  for (let i = rockets.length - 1; i >= 0; i--) {
-    const r = rockets[i]; r.px = r.x; r.py = r.y; r.t += dt / r.dur;
-    if (r.t >= 1) { explode(r.tx, r.ty, r.kind); rockets.splice(i, 1); continue; }
-    const e = 1 - Math.pow(1 - r.t, 2.2);
-    r.x = r.sx + (r.tx - r.sx) * e; r.y = r.sy + (r.ty - r.sy) * e;
-    fctx.strokeStyle = 'rgba(255,225,170,.6)'; fctx.lineWidth = 1.3;
-    fctx.beginPath(); fctx.moveTo(r.px, r.py); fctx.lineTo(r.x, r.y + .01); fctx.stroke();
-    fctx.fillStyle = 'rgba(255,245,220,.95)'; fctx.fillRect(r.x - 1, r.y - 1, 2, 2);
-  }
-  for (let i = parts.length - 1; i >= 0; i--) {
-    const p = parts[i]; p.life -= dt;
-    if (p.life <= 0) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; }
-    p.px = p.x; p.py = p.y;
-    const d = Math.exp(-p.drag * dt); p.vx *= d; p.vy = p.vy * d + p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-    if (p.emit && Math.random() < dt * 22) addP(p.x, p.y, prnd(-12, 12), prnd(0, 20), prnd(.6, 1.1), p.c1, p.c2, 1, { drag: 2, grav: 50 });
-    const t = p.life / p.max, k = 1 - t, m = k * k;
-    let a = t > .25 ? 1 : t * 4; if (t < .35 && Math.random() < .3) a *= .25;
-    const r = lerp(p.c1[0], p.c2[0], m) | 0, g = lerp(p.c1[1], p.c2[1], m) | 0, b = lerp(p.c1[2], p.c2[2], m) | 0;
-    fctx.strokeStyle = `rgba(${r},${g},${b},${(a * .9).toFixed(3)})`; fctx.lineWidth = p.w * (.55 + .45 * t);
-    fctx.beginPath(); fctx.moveTo(p.px, p.py); fctx.lineTo(p.x, p.y + .01); fctx.stroke();
-    if (t > .72) { fctx.fillStyle = 'rgba(255,255,255,.75)'; fctx.fillRect(p.x - .8, p.y - .8, 1.6, 1.6); }
-  }
-  if (!parts.length && !rockets.length) fctx.clearRect(0, 0, W, H);
-}
+      <div class="stage-frame">
+        <img src="assets/stage.jpg" alt="Midnight blue velvet orchestra stage with a gleaming golden chandelier"
+          class="stage-img">
 
-/* ============================ timeline ============================ */
-let tl0 = performance.now(), last = performance.now(), t = 0;
-const mouse = { x: 0, y: 0, tx: 0, ty: 0 }, ang = { x: 0, y: 0 };
-let activeTouch = null, lastTouch = null, touchExploring = false;
-const TOUCH_ROTATION = 0.008;
-addEventListener('pointermove', e => {
-  if (e.target.closest && e.target.closest('.controls')) return;
-  if (e.pointerType === 'touch') {
-    if (activeTouch !== e.pointerId) return;
-    if (lastTouch) {
-      mouse.tx = Math.max(-1, Math.min(1, mouse.tx + (e.clientX - lastTouch.x) * TOUCH_ROTATION));
-      mouse.ty = 0;
-    }
-    lastTouch = { x: e.clientX, y: e.clientY };
-  } else {
-    mouse.tx = e.clientX / W * 2 - 1;
-    mouse.ty = 0;
-  }
-});
-const recentre = () => { mouse.tx = 0; mouse.ty = 0; activeTouch = null; lastTouch = null; touchExploring = false; };
-document.documentElement.addEventListener('pointerleave', e => {
-  if (e.pointerType !== 'touch') recentre();
-});
-addEventListener('blur', e => {
-  activeTouch = null;
-  lastTouch = null;
-});
-addEventListener('pointerup', e => {
-  if (e.pointerType === 'touch' && activeTouch === e.pointerId) {
-    activeTouch = null;
-    lastTouch = null;
-  }
-});
-addEventListener('pointercancel', e => {
-  if (e.pointerType === 'touch' && activeTouch === e.pointerId) {
-    activeTouch = null;
-    lastTouch = null;
-  }
-});
+        <!-- Twinkling stars & dust motes inside the theater arch -->
+        <div class="stage-arch-overlay" aria-hidden="true">
+          <div class="stage-stars" id="stageStars"></div>
+          <div class="chandelier-halo"></div>
+          <div class="spotlight spot-left" id="spotLeft"></div>
+          <div class="spotlight spot-right" id="spotRight"></div>
+        </div>
 
-function frameLoop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
-  const K = (now - tl0) / 1000;
-  stepFireworks(dt);
+        <!-- Top arch heading -->
+        <div class="stage-heading">
+          <p class="stage-eyebrow">Midnight Orchestra</p>
+          <h2 class="stage-title">Surprise</h2>
+          <p class="stage-subtitle" id="stageSubtitle">
+            Start with the Mixtape on the right to unlock your bouquet ♪
+          </p>
+        </div>
 
-  // two-stage exponential smoothing + small amplitude = a slow, soft, floating response
-  const pointerEase = 1 - Math.exp(-dt * (activeTouch ? 12 : 5));
-  mouse.x += (mouse.tx - mouse.x) * pointerEase; mouse.y += (mouse.ty - mouse.y) * pointerEase;
-  const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * (touchExploring ? 1 : 0.28);
-  const ax = 0;
-  const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
-  const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
-  const asp = cv.width / cv.height, F = Math.min(2.6, 3.7 * asp);
-  const pxPerWorld = (F / 6) * (cv.height / 2);
+        <!-- Subtle floating vinyl + musical notes behind right mixtape -->
+        <img src="assets/vinyl-midnights.png" alt="" class="stage-vinyl" aria-hidden="true">
+        <img src="assets/music-notes.png" alt="" class="stage-notes" aria-hidden="true">
 
-  gl.depthMask(true);
-  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
-  gl.uniformMatrix3fv(U.uR, false, R); gl.uniform3f(U.uPiv, 0, BUNDLE_Y, 0);
-  gl.uniform1f(U.uT, t); gl.uniform1f(U.uK, K); gl.uniform1f(U.uAsp, asp);
-  gl.uniform1f(U.uF, F); gl.uniform1f(U.uOff, -0.03);
-  gl.uniform1f(U.uPs, Math.max(1.5, 0.0135 * pxPerWorld));
-  gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
-  gl.uniform1f(U.uSz, 1);
+        <!-- LEFT: Forget-Me-Not Flower Bouquet (locked until Mixtape is opened!) -->
+        <button type="button" class="stage-prop prop-bouquet is-locked" id="propBouquet"
+          aria-label="Forget-me-not flower bouquet (locked until Mixtape is opened)" aria-describedby="stageSubtitle">
+          <span class="prop-pedestal" aria-hidden="true"></span>
+          <span class="prop-img-wrap">
+            <img src="assets/bouquet-stage.png" alt="Forget-me-not flower bouquet sticker" class="prop-img">
+            <span class="prop-lock-pill" id="bouquetBadge">🔒 Locked</span>
+          </span>
+          <span class="prop-label">Forget-Me-Not Bouquet</span>
+        </button>
 
-  gl.disable(gl.BLEND); gl.uniform1f(U.uAlpha, 1); gl.uniform1f(U.uBias, 0); gl.uniform1f(U.uTw, 0);
-  bind(B.pts); gl.drawArrays(gl.POINTS, 0, B.pts.n);
+        <!-- RIGHT: Mixtape Sticker (opens live playlist in a new tab & unlocks bouquet!) -->
+        <a href="https://tinyurl.com/2yxezvcf" target="_blank" rel="noopener noreferrer"
+          class="stage-prop prop-mixtape is-ready" id="propMixtape"
+          aria-label="Open anniversary mixtape in a new tab to unlock the bouquet">
+          <span class="prop-pedestal" aria-hidden="true"></span>
+          <span class="prop-img-wrap">
+            <img src="assets/mixtape.png" alt="Midnight blue SONY EF90 mixtape cassette sticker" class="prop-img">
+            <span class="prop-action-pill" id="mixtapeBadge">Play First ♪</span>
+          </span>
+          <span class="prop-label">Our Mixtape ↗</span>
+        </a>
 
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-  gl.uniform1f(U.uAlpha, 0.2); bind(B.conn); gl.drawArrays(gl.LINES, 0, B.conn.n);
-  gl.uniform1f(U.uAlpha, 0.7); gl.uniform1f(U.uBias, 0.004); bind(B.hair); gl.drawArrays(gl.LINES, 0, B.hair.n);
-  gl.uniform1f(U.uAlpha, 0.9); gl.uniform1f(U.uBias, 0); gl.uniform1f(U.uTw, 1); gl.uniform1f(U.uSz, 0.6);
-  bind(B.dust); gl.drawArrays(gl.POINTS, 0, B.dust.n);
-  requestAnimationFrame(frameLoop);
-}
+        <!-- Playful tiny easter-egg stickers flanking the stage apron -->
+        <img src="assets/gifts.png" alt="" class="stage-corner-gifts" aria-hidden="true">
+        <img src="assets/miffy.png" alt="" class="stage-corner-miffy" aria-hidden="true">
+      </div>
+    </section>
+  </main>
 
-function play() {
-  timers.forEach(clearTimeout); timers = [];
-  parts.length = rockets.length = 0; fctx.clearRect(0, 0, W, H);
-  tl0 = performance.now();
-  const b = document.body; b.classList.remove('run'); void b.offsetWidth; b.classList.add('run');
-  setMode('low');
-  later(() => { setMode('high'); salvo(6, true); later(() => explode(W / 2, H * .3, 'heart'), 900); }, 5500);   // Phase 3
-  later(() => setMode('mid'), 12500);
-}
-let finaleToken = 0;
-function finale() {
-  const tok = ++finaleToken; setMode('high'); salvo(9, true);
-  later(() => explode(W / 2, H * .3, 'heart'), 700);
-  later(() => { if (tok === finaleToken) setMode('mid'); }, 6000);
-}
-document.addEventListener('pointerdown', e => {
-  if (e.target.closest && e.target.closest('.controls')) return;
-  if (e.pointerType === 'touch') {
-    activeTouch = e.pointerId;
-    lastTouch = { x: e.clientX, y: e.clientY };
-    touchExploring = true;
-  } else {
-    touchExploring = false;
-    mouse.tx = e.clientX / W * 2 - 1;
-    mouse.ty = e.clientY / H * 2 - 1;
-  }
-  explode(e.clientX, e.clientY);
-  if (e.pointerType === 'touch' && navigator.vibrate) navigator.vibrate(12);
-});
-$('#btnReplay').addEventListener('click', play);
-$('#btnFire').addEventListener('click', finale);
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resize(); buildStars(); }, 120); });
+  <!-- Floating Toast Notification (for locked bouquet shake + unlocked celebration) -->
+  <div class="toast-region" aria-live="assertive" aria-atomic="true">
+    <div class="toast" id="toast" role="alert" hidden>
+      <span class="toast-icon" id="toastIcon" aria-hidden="true">🎵</span>
+      <span class="toast-text" id="toastText"></span>
+    </div>
+  </div>
 
-resize(); buildStars();
-if (!gl) {
-  document.body.classList.add('run');           // no WebGL: still show the title + fireworks
-  last = performance.now(); (function f(n) { const dt = Math.min(.05, (n - last) / 1000); last = n; stepFireworks(dt); requestAnimationFrame(f); })(last);
-  play();
-} else {
-  buildScene(); initGL();
-  last = performance.now();
-  requestAnimationFrame(n => { last = n; frameLoop(n); });
-  play();
-}
-</script>
+  <!-- Brief sapphire-gold bloom overlay before redirecting to bouquet.html -->
+  <div class="bloom-transition" id="bloomTransition" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
 </body>
+
 </html>
